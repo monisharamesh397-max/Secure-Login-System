@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Create account | Secure Login{% endblock %}
+{% block content %}
+<h1>Create an account</h1>
+<p class="muted">Choose a username and a password.</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="username">Username</label>
+  <input id="username" name="username" type="text" minlength="3" maxlength="20"
+         pattern="[A-Za-z0-9_]+" autocomplete="username" required>
+  <small>3–20 letters, numbers or underscores.</small>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" minlength="8" maxlength="128"
+         autocomplete="new-password" required>
+  <small>Use at least 8 characters.</small>
+  <label for="confirm_password">Confirm password</label>
+  <input id="confirm_password" name="confirm_password" type="password"
+         minlength="8" maxlength="128" autocomplete="new-password" required>
+  <button type="submit">Register</button>
+</form>
+<p class="switch">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+{% endblock %}
